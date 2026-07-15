@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>My Profile</h1>
+    <button onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="create-post">
+
+        <h2>User Details</h2>
+
+        <p><strong>Name:</strong> <span id="name"></span></p>
+
+        <p><strong>Email:</strong> <span id="email"></span></p>
+
+        <p><strong>Bio:</strong> <span id="bio"></span></p>
+
+        <hr>
+
+        <h3>Create New Post</h3>
+
+        <textarea
+            id="content"
+            placeholder="What's on your mind?">
+        </textarea>
+
+        <button onclick="createPost()">
+            Create Post
+        </button>
+
+    </div>
+
+    <div id="myPosts"></div>
+
+</div>
+
+<script>
+
+const user = JSON.parse(localStorage.getItem("user"));
+
+if(user){
+    document.getElementById("name").innerHTML = user.name;
+    document.getElementById("email").innerHTML = user.email;
+    document.getElementById("bio").innerHTML = user.bio || "No Bio";
+}
+
+async function createPost(){
+
+    const content = document.getElementById("content").value;
+
+    if(content==""){
+        alert("Enter your post");
+        return;
+    }
+
+    const response = await fetch("http://localhost:3000/posts",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            user:user._id,
+            username:user.name,
+            content:content,
+            image:""
+        })
+    });
+
+    if(response.ok){
+        alert("Post Created Successfully");
+        document.getElementById("content").value="";
+        loadPosts();
+    }
+}
+
+async function loadPosts(){
+
+    const response = await fetch("http://localhost:3000/posts");
+
+    const posts = await response.json();
+
+    let output="";
+
+    posts.forEach(post=>{
+
+        if(post.username===user.name){
+
+            output+=`
+            <div class="post">
+
+                <h3>${post.username}</h3>
+
+                <p>${post.content}</p>
+
+                <p>❤️ Likes : ${post.likes.length}</p>
+
+            </div>
+            `;
+        }
+
+    });
+
+    document.getElementById("myPosts").innerHTML=output;
+
+}
+
+function logout(){
+
+    localStorage.removeItem("user");
+
+    window.location.href="login.html";
+
+}
+
+loadPosts();
+
+</script>
+
+</body>
+</html>

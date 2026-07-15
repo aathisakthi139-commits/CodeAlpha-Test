@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Social Media</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mini Social Media</h1>
+        <button id="profileBtn">My Profile</button>
+    </header>
+
+    <div class="container">
+
+        <div class="create-post">
+            <h2>Create Post</h2>
+            <input type="text" id="username" placeholder="Enter your name">
+            <textarea id="postText" placeholder="What's on your mind?"></textarea>
+            <button onclick="addPost()">Post</button>
+        </div>
+
+        <div id="posts"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
